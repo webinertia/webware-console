@@ -13,7 +13,9 @@ final class FailingCommand extends Command
 {
     public function __construct()
     {
-        parent::__construct(name: 'failing');
+        parent::__construct(
+            name: 'failing',
+        );
 
         $this->setDescription('Always fails.');
     }

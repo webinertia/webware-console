@@ -21,7 +21,9 @@ final class CommandRunnerTest extends TestCase
     #[Test]
     public function testRunsCommandAndCapturesOutputAndStatus(): void
     {
-        $command = new SymfonyCommand(name: 'echo');
+        $command = new SymfonyCommand(
+            name: 'echo',
+        );
         $command->setCode(static function (InputInterface $input, OutputInterface $output): int {
             $output->writeln('hello');
 

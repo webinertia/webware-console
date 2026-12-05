@@ -218,7 +218,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptContinuesPastPresetArguments(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addArgument(
             name       : 'first',
             mode       : InputArgument::REQUIRED,
@@ -243,7 +245,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptContinuesPastPresetOptions(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addOption(
             name       : 'first',
             mode       : InputOption::VALUE_REQUIRED,
@@ -268,7 +272,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptRendersAnArgumentDefaultAsTheSeed(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addArgument(
             name       : 'version',
             mode       : InputArgument::OPTIONAL,
@@ -286,7 +292,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptRendersAnOptionDefaultAsTheSeed(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addOption(
             name       : 'filter',
             mode       : InputOption::VALUE_REQUIRED,
@@ -317,7 +325,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptSeedsAnArgumentDefault(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addArgument(
             name       : 'version',
             mode       : InputArgument::OPTIONAL,
@@ -337,7 +347,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptSeedsAnOptionDefault(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addOption(
             name       : 'filter',
             mode       : InputOption::VALUE_REQUIRED,
@@ -357,7 +369,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptSkipsAnEmptyOptionalOption(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addOption(
             name       : 'filter',
             mode       : InputOption::VALUE_REQUIRED,
@@ -376,7 +390,9 @@ final class CommandInputPrompterTest extends TestCase
     #[Test]
     public function testPromptSkipsInteractionWhenNoFieldsRemain(): void
     {
-        $command = new SymfonyCommand(name: 'list');
+        $command = new SymfonyCommand(
+            name: 'list',
+        );
 
         $input = new CommandInputPrompter(new FakeConsole())->prompt($command);
 
@@ -739,7 +755,9 @@ final class CommandInputPrompterTest extends TestCase
 
     private function command(): SymfonyCommand
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->addArgument(
             name       : 'version',
             mode       : InputArgument::REQUIRED,
