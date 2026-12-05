@@ -194,22 +194,16 @@ final readonly class CommandInputPrompter
                 )) {
                     $state->cancelled = true;
                     $this->console->stop();
-
-                    return;
                 }
 
                 if (null !== $event->char && 'y' === Str\lowercase($event->char)) {
                     $state->confirmed = true;
                     $this->console->stop();
-
-                    return;
                 }
 
                 if (null !== $event->char && 'n' === Str\lowercase($event->char)) {
                     $state->confirmed = false;
                     $this->console->stop();
-
-                    return;
                 }
 
                 if ($event->is(
