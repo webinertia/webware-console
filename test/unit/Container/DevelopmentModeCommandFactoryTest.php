@@ -116,7 +116,9 @@ final class DevelopmentModeCommandFactoryTest extends TestCase
         $origin = getcwd();
 
         if (false === $origin) {
-            static::fail(message: 'Unable to determine the working directory.');
+            static::fail(
+                message: 'Unable to determine the working directory.',
+            );
         }
 
         $this->originalDirectory = $origin;
@@ -137,7 +139,9 @@ final class DevelopmentModeCommandFactoryTest extends TestCase
             recursive  : true,
         );
 
-        chdir(directory: $this->projectRoot);
+        chdir(
+            directory: $this->projectRoot,
+        );
 
         file_put_contents(
             filename: DevelopmentMode::DIST_FILE,
@@ -152,7 +156,9 @@ final class DevelopmentModeCommandFactoryTest extends TestCase
     #[Override]
     protected function tearDown(): void
     {
-        chdir(directory: $this->originalDirectory);
+        chdir(
+            directory: $this->originalDirectory,
+        );
         $this->removeDirectory($this->projectRoot);
 
         parent::tearDown();
@@ -172,11 +178,17 @@ final class DevelopmentModeCommandFactoryTest extends TestCase
 
     private function removeDirectory(string $path): void
     {
-        if (false === is_dir(filename: $path)) {
+        if (
+            false === is_dir(
+                filename: $path,
+            )
+        ) {
             return;
         }
 
-        $entries = scandir(directory: $path);
+        $entries = scandir(
+            directory: $path,
+        );
 
         if (false === $entries) {
             return;
@@ -189,15 +201,21 @@ final class DevelopmentModeCommandFactoryTest extends TestCase
 
             $full = "{$path}/{$entry}";
 
-            if (is_dir(filename: $full)) {
+            if (is_dir(
+                filename: $full,
+            )) {
                 $this->removeDirectory($full);
 
                 continue;
             }
 
-            unlink(filename: $full);
+            unlink(
+                filename: $full,
+            );
         }
 
-        rmdir(directory: $path);
+        rmdir(
+            directory: $path,
+        );
     }
 }

@@ -65,7 +65,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testAutoComposerDisablesOnZero(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE=0');
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE=0',
+        );
         file_put_contents(
             filename: DevelopmentMode::ACTIVE_FILE,
             data    : 'active file',
@@ -80,7 +82,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testAutoComposerDoesNothingWhenTheVariableIsEmpty(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE=');
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE=',
+        );
 
         $tester = $this->tester();
 
@@ -94,7 +98,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testAutoComposerDoesNothingWhenTheVariableIsUnset(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE');
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE',
+        );
 
         $tester = $this->tester();
 
@@ -108,7 +114,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testAutoComposerEnablesOnOne(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE=1');
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE=1',
+        );
         $this->writeDistFile();
 
         $tester = $this->tester();
@@ -120,7 +128,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testAutoComposerFailsOnAnUnexpectedValue(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE=maybe');
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE=maybe',
+        );
 
         $tester = $this->tester();
 
@@ -141,7 +151,9 @@ final class DevelopmentModeCommandTest extends TestCase
             recursive  : true,
         );
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         $status = $this->withoutWarnings(
             static fn(): int => $tester->execute(['--clear-cache' => true]),
@@ -163,7 +175,9 @@ final class DevelopmentModeCommandTest extends TestCase
         );
         $this->writeConfigCache();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--clear-cache' => true]));
         static::assertStringContainsString(
@@ -184,7 +198,9 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testClearCacheReportsWhenThereIsNothingToRemove(): void
     {
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--clear-cache' => true]));
         static::assertStringContainsString(
@@ -197,7 +213,9 @@ final class DevelopmentModeCommandTest extends TestCase
     public function testDisableFailsWhenTheActiveFileCannotBeRemoved(): void
     {
         // A directory satisfies file_exists() but unlink() refuses it.
-        mkdir(directory: DevelopmentMode::ACTIVE_FILE);
+        mkdir(
+            directory: DevelopmentMode::ACTIVE_FILE,
+        );
 
         $tester = $this->tester();
 
@@ -221,7 +239,9 @@ final class DevelopmentModeCommandTest extends TestCase
         );
 
         // A directory satisfies file_exists() but unlink() refuses it.
-        mkdir(directory: DevelopmentMode::LOCAL_FILE);
+        mkdir(
+            directory: DevelopmentMode::LOCAL_FILE,
+        );
 
         $tester = $this->tester();
 
@@ -260,7 +280,9 @@ final class DevelopmentModeCommandTest extends TestCase
         );
         $this->writeConfigCache();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--disable' => true]));
         static::assertStringContainsString(
@@ -277,7 +299,9 @@ final class DevelopmentModeCommandTest extends TestCase
         // already-disabled path drops it too.
         $this->writeConfigCache();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--disable' => true]));
         static::assertStringContainsString(
@@ -312,15 +336,23 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testEnableCopiesTheDistFileWhereSymlinksAreNotTrusted(): void
     {
-        $this->writeDistFile(contents: 'dist contents');
+        $this->writeDistFile(
+            contents: 'dist contents',
+        );
 
-        $tester = $this->tester(platform: 'Windows');
+        $tester = $this->tester(
+            platform: 'Windows',
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
-        static::assertFalse(is_link(filename: DevelopmentMode::ACTIVE_FILE));
+        static::assertFalse(is_link(
+            filename: DevelopmentMode::ACTIVE_FILE,
+        ));
         static::assertSame(
             'dist contents',
-            file_get_contents(filename: DevelopmentMode::ACTIVE_FILE),
+            file_get_contents(
+                filename: DevelopmentMode::ACTIVE_FILE,
+            ),
         );
     }
 
@@ -374,7 +406,9 @@ final class DevelopmentModeCommandTest extends TestCase
 
         // A directory at the destination defeats symlink(), which refuses a path
         // that already exists.
-        mkdir(directory: DevelopmentMode::LOCAL_FILE);
+        mkdir(
+            directory: DevelopmentMode::LOCAL_FILE,
+        );
 
         $tester = $this->tester();
 
@@ -394,7 +428,9 @@ final class DevelopmentModeCommandTest extends TestCase
     {
         $this->writeDistFile();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
         static::assertStringNotContainsString('Removed the config cache', $tester->getDisplay());
@@ -416,16 +452,22 @@ final class DevelopmentModeCommandTest extends TestCase
     #[Test]
     public function testEnableLinksTheDistFileWhereSymlinksAreTrusted(): void
     {
-        $this->writeDistFile(contents: 'dist contents');
+        $this->writeDistFile(
+            contents: 'dist contents',
+        );
 
         $tester = $this->tester();
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
         static::assertStringContainsString('Development mode ENABLED.', $tester->getDisplay());
-        static::assertTrue(is_link(filename: DevelopmentMode::ACTIVE_FILE));
+        static::assertTrue(is_link(
+            filename: DevelopmentMode::ACTIVE_FILE,
+        ));
         static::assertSame(
             'dist contents',
-            file_get_contents(filename: DevelopmentMode::ACTIVE_FILE),
+            file_get_contents(
+                filename: DevelopmentMode::ACTIVE_FILE,
+            ),
         );
     }
 
@@ -443,7 +485,9 @@ final class DevelopmentModeCommandTest extends TestCase
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
         static::assertSame(
             'local contents',
-            file_get_contents(filename: DevelopmentMode::LOCAL_FILE),
+            file_get_contents(
+                filename: DevelopmentMode::LOCAL_FILE,
+            ),
         );
     }
 
@@ -453,7 +497,9 @@ final class DevelopmentModeCommandTest extends TestCase
         $this->writeDistFile();
         $this->writeConfigCache();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
         static::assertStringContainsString(
@@ -472,7 +518,9 @@ final class DevelopmentModeCommandTest extends TestCase
         );
         $this->writeConfigCache();
 
-        $tester = $this->tester(configCachePath: self::CACHE_FILE);
+        $tester = $this->tester(
+            configCachePath: self::CACHE_FILE,
+        );
 
         static::assertSame(Command::SUCCESS, $tester->execute(['--enable' => true]));
         static::assertStringContainsString(
@@ -486,7 +534,9 @@ final class DevelopmentModeCommandTest extends TestCase
         static::assertFileDoesNotExist(self::CACHE_FILE);
         static::assertSame(
             'existing active file',
-            file_get_contents(filename: DevelopmentMode::ACTIVE_FILE),
+            file_get_contents(
+                filename: DevelopmentMode::ACTIVE_FILE,
+            ),
         );
     }
 
@@ -570,7 +620,9 @@ final class DevelopmentModeCommandTest extends TestCase
         $origin = getcwd();
 
         if (false === $origin) {
-            static::fail(message: 'Unable to determine the working directory.');
+            static::fail(
+                message: 'Unable to determine the working directory.',
+            );
         }
 
         $this->originalDirectory = $origin;
@@ -595,14 +647,20 @@ final class DevelopmentModeCommandTest extends TestCase
 
         // The command resolves every path against the working directory, which
         // the console binary sets to the project root.
-        chdir(directory: $this->projectRoot);
+        chdir(
+            directory: $this->projectRoot,
+        );
     }
 
     #[Override]
     protected function tearDown(): void
     {
-        putenv(assignment: 'COMPOSER_DEV_MODE');
-        chdir(directory: $this->originalDirectory);
+        putenv(
+            assignment: 'COMPOSER_DEV_MODE',
+        );
+        chdir(
+            directory: $this->originalDirectory,
+        );
         $this->removeDirectory($this->projectRoot);
 
         parent::tearDown();
@@ -610,11 +668,17 @@ final class DevelopmentModeCommandTest extends TestCase
 
     private function removeDirectory(string $path): void
     {
-        if (false === is_dir(filename: $path)) {
+        if (
+            false === is_dir(
+                filename: $path,
+            )
+        ) {
             return;
         }
 
-        $entries = scandir(directory: $path);
+        $entries = scandir(
+            directory: $path,
+        );
 
         if (false === $entries) {
             return;
@@ -627,16 +691,22 @@ final class DevelopmentModeCommandTest extends TestCase
 
             $full = "{$path}/{$entry}";
 
-            if (is_dir(filename: $full)) {
+            if (is_dir(
+                filename: $full,
+            )) {
                 $this->removeDirectory($full);
 
                 continue;
             }
 
-            unlink(filename: $full);
+            unlink(
+                filename: $full,
+            );
         }
 
-        rmdir(directory: $path);
+        rmdir(
+            directory: $path,
+        );
     }
 
     private function tester(?string $configCachePath = null, string $platform = 'Linux'): CommandTester
@@ -666,7 +736,9 @@ final class DevelopmentModeCommandTest extends TestCase
     private function writeConfigCache(string $path = self::CACHE_FILE): void
     {
         mkdir(
-            directory  : dirname(path: $path),
+            directory  : dirname(
+                path: $path,
+            ),
             permissions: 0o777,
             recursive  : true,
         );

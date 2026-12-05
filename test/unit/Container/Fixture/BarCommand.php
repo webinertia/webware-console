@@ -13,7 +13,9 @@ final class BarCommand extends Command
 {
     public function __construct()
     {
-        parent::__construct(name: 'bar');
+        parent::__construct(
+            name: 'bar',
+        );
 
         $this->setDescription('Bar command.');
     }

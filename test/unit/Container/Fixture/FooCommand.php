@@ -14,7 +14,9 @@ final class FooCommand extends Command
 {
     public function __construct()
     {
-        parent::__construct(name: 'foo');
+        parent::__construct(
+            name: 'foo',
+        );
 
         $this->setDescription('Foo command.');
         $this->addArgument(

@@ -189,7 +189,9 @@ final readonly class CommandInputPrompter
             title : $message,
             state : $state,
             onKey : function (Event\Key $event, ConfirmState $state): void {
-                if ($event->is(key: 'escape')) {
+                if ($event->is(
+                    key: 'escape',
+                )) {
                     $state->cancelled = true;
                     $this->console->stop();
 
@@ -210,7 +212,9 @@ final readonly class CommandInputPrompter
                     return;
                 }
 
-                if ($event->is(key: 'enter')) {
+                if ($event->is(
+                    key: 'enter',
+                )) {
                     $this->console->stop();
                 }
             },

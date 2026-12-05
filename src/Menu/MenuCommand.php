@@ -128,19 +128,32 @@ final class MenuCommand extends Command
                     return;
                 }
 
-                if ($event->is(key: 'ctrl+c') || $event->is(key: 'q')) {
+                if (
+                    $event->is(
+                        key: 'ctrl+c',
+                    )
+                    || $event->is(
+                        key: 'q',
+                    )
+                ) {
                     $this->console->stop();
                 }
 
-                if ($event->is(key: 'up')) {
+                if ($event->is(
+                    key: 'up',
+                )) {
                     $menu->moveUp();
                 }
 
-                if ($event->is(key: 'down')) {
+                if ($event->is(
+                    key: 'down',
+                )) {
                     $menu->moveDown();
                 }
 
-                if ($event->is(key: 'h')) {
+                if ($event->is(
+                    key: 'h',
+                )) {
                     $name = $menu->selected();
 
                     if (null !== $name) {
@@ -148,7 +161,9 @@ final class MenuCommand extends Command
                     }
                 }
 
-                if ($event->is(key: 'enter')) {
+                if ($event->is(
+                    key: 'enter',
+                )) {
                     $menu->activated = $menu->selected();
                     $this->console->stop();
                 }
