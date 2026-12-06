@@ -56,7 +56,9 @@ final class AppTest extends TestCase
             onKey : static function (Event\Key $event, stdClass $state) use ($app, &$keys): void {
                 $keys[] = $event->name;
 
-                if ($event->is(key: 'q')) {
+                if ($event->is(
+                    key: 'q',
+                )) {
                     $app->stop();
                 }
             },

@@ -20,7 +20,9 @@ final class HelpFormatterTest extends TestCase
     #[Test]
     public function testFormatsPurposeArgumentsAndOptions(): void
     {
-        $command = new SymfonyCommand(name: 'migrate');
+        $command = new SymfonyCommand(
+            name: 'migrate',
+        );
         $command->setDescription('Run migrations.');
         $command->addArgument(
             name       : 'version',
@@ -51,7 +53,9 @@ final class HelpFormatterTest extends TestCase
     #[Test]
     public function testOmitsSectionsWithNoArgumentsOrOptions(): void
     {
-        $command = new SymfonyCommand(name: 'list');
+        $command = new SymfonyCommand(
+            name: 'list',
+        );
         $command->setDescription('List things.');
 
         $output = new HelpFormatter()->format($command);

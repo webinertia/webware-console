@@ -74,7 +74,9 @@ final class CommandLoaderFactoryTest extends TestCase
 
         $loader = $this->build($config);
 
-        static::assertInstanceOf(FooCommand::class, $loader->get(name: 'foo'));
+        static::assertInstanceOf(FooCommand::class, $loader->get(
+            name: 'foo',
+        ));
     }
 
     #[Test]

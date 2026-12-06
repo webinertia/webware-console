@@ -316,7 +316,9 @@ final class MenuCommandTest extends TestCase
         $origin = getcwd();
 
         if (false === $origin) {
-            static::fail(message: 'Unable to determine the working directory.');
+            static::fail(
+                message: 'Unable to determine the working directory.',
+            );
         }
 
         $this->originalDirectory = $origin;
@@ -334,13 +336,17 @@ final class MenuCommandTest extends TestCase
 
         // The command resolves every path against the working directory, which
         // the console binary sets to the project root.
-        chdir(directory: $this->projectRoot);
+        chdir(
+            directory: $this->projectRoot,
+        );
     }
 
     #[Override]
     protected function tearDown(): void
     {
-        chdir(directory: $this->originalDirectory);
+        chdir(
+            directory: $this->originalDirectory,
+        );
         $this->removeDirectory($this->projectRoot);
 
         parent::tearDown();
@@ -401,7 +407,9 @@ final class MenuCommandTest extends TestCase
      */
     private function buildDevModeMenu(FakeConsole $console): MenuCommand
     {
-        $command = new DevelopmentModeCommand(configCachePath: self::CACHE_FILE);
+        $command = new DevelopmentModeCommand(
+            configCachePath: self::CACHE_FILE,
+        );
 
         $container = $this->createStub(ContainerInterface::class);
         $container->method('has')->willReturn(true);
@@ -419,11 +427,17 @@ final class MenuCommandTest extends TestCase
 
     private function removeDirectory(string $path): void
     {
-        if (false === is_dir(filename: $path)) {
+        if (
+            false === is_dir(
+                filename: $path,
+            )
+        ) {
             return;
         }
 
-        $entries = scandir(directory: $path);
+        $entries = scandir(
+            directory: $path,
+        );
 
         if (false === $entries) {
             return;
@@ -436,16 +450,22 @@ final class MenuCommandTest extends TestCase
 
             $full = "{$path}/{$entry}";
 
-            if (is_dir(filename: $full)) {
+            if (is_dir(
+                filename: $full,
+            )) {
                 $this->removeDirectory($full);
 
                 continue;
             }
 
-            unlink(filename: $full);
+            unlink(
+                filename: $full,
+            );
         }
 
-        rmdir(directory: $path);
+        rmdir(
+            directory: $path,
+        );
     }
 
     private function row(Frame $frame, int $y): string
@@ -503,7 +523,9 @@ final class MenuCommandTest extends TestCase
     private function writeConfigCache(): void
     {
         mkdir(
-            directory  : dirname(path: self::CACHE_FILE),
+            directory  : dirname(
+                path: self::CACHE_FILE,
+            ),
             permissions: 0o777,
             recursive  : true,
         );
