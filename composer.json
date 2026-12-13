@@ -29,7 +29,7 @@
     "require-dev": {
         "infection/infection": "^0.35",
         "phpunit/phpunit": "^13.4.4",
-        "webware/webware-tools": "^1.1.8"
+        "webware/webware-tools": "^2.0.0"
     },
     "autoload": {
         "psr-4": {
